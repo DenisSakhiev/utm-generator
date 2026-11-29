@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор UTM-меток</title>
+<meta name="description" content="Генератор UTM-меток в одном HTML файле: готовые наборы для рекламных систем, проверка ошибок, несколько ссылок сразу.">
+<link rel="canonical" href="https://b2bpro.kz/generator-utm/">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+.ut{--hi:#0a1626;--ink:#1b2c42;--mut:#4a5d73;--dim:#5a6e86;--bg:#fafcfe;--bg2:#eef3f9;--line:#dbe4ee;--blu:#0369a1;--grn:#047857;--amb:#b45309;--red:#b42318;
+  --d:'Golos Text','Source Sans 3',system-ui,sans-serif;--f:'Source Sans 3',system-ui,sans-serif;
+  font-family:var(--f);font-size:17px;line-height:1.55;color:var(--ink);max-width:1120px;margin:0 auto;padding:12px 20px 8px;}
+.ut *{box-sizing:border-box;}
+.ut-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start;}
+.ut-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;}
+.ut .ut-lbl{display:block;font-family:var(--d);font-weight:600;font-size:16px;color:var(--hi);margin:0 0 6px;}
+.ut .ut-lbl small{font-family:var(--f);font-weight:400;font-size:13.5px;color:var(--dim);margin-left:6px;}
+.ut input[type=text],.ut textarea{display:block;width:100%;font-family:var(--f);font-size:16px;color:var(--ink);background:#fff;border:1px solid #c4d2e1;border-radius:10px;padding:11px 14px;margin:0;}
+.ut textarea{resize:vertical;line-height:1.5;}
+.ut input:focus,.ut textarea:focus{outline:2px solid var(--blu);outline-offset:0;border-color:var(--blu);}
+.ut-f{margin:0 0 16px;}
+.ut-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ut-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+.ut .ut-chip{font-family:var(--f);font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;margin:0;box-shadow:none;}
+.ut .ut-chip:hover{border-color:var(--blu);color:var(--blu);background:#fff;}
+.ut .ut-chip[aria-pressed=true]{background:var(--blu);border-color:var(--blu);color:#fff;}
+.ut .ut-btn{font-family:var(--f);font-weight:600;font-size:15px;line-height:1.2;color:var(--ink);background:#fff;border:1px solid #c4d2e1;border-radius:10px;padding:10px 16px;cursor:pointer;box-shadow:none;text-transform:none;letter-spacing:0;margin:0;}
+.ut .ut-btn:hover{border-color:var(--blu);color:var(--blu);background:#fff;}
+.ut .ut-main{font-size:17px;font-weight:700;color:#fff;background:var(--blu);border-color:var(--blu);padding:12px 22px;border-radius:12px;}
+.ut .ut-main:hover{background:#02557f;border-color:#02557f;color:#fff;}
+.ut .ut-btn:focus-visible,.ut .ut-chip:focus-visible{outline:2px solid var(--blu);outline-offset:2px;}
+.ut-opt{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-size:16px;cursor:pointer;}
+.ut-opt input{margin:5px 0 0;width:17px;height:17px;accent-color:var(--blu);flex:none;}
+.ut-res textarea{min-height:140px;font-family:Consolas,'Courier New',monospace;font-size:14.5px;background:var(--bg);overflow-wrap:anywhere;}
+.ut-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
+.ut-warn{margin:14px 0 0;padding:0;list-style:none;font-size:15px;}
+.ut-warn li{padding:7px 12px;border-radius:8px;margin:0 0 6px;background:#fffbeb;border:1px solid #fde68a;color:#7c4a03;}
+.ut-warn li.bad{background:#fef3f2;border-color:#fecdca;color:#912018;}
+.ut-warn li.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}
+.ut-note{margin:14px 0 0;font-size:14.5px;color:var(--dim);}
+.ut-msg{min-height:20px;margin:8px 0 0;font-size:15px;color:var(--grn);}
+.ut-msg.err{color:var(--red);}
+.ut-parts{margin:16px 0 0;padding:0;}
+.ut-parts div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;}
+.ut-parts div:first-child{border-top:1px solid var(--line);}
+.ut-parts dt{margin:0;color:var(--mut);}
+.ut-parts dd{margin:0;font-family:Consolas,monospace;font-size:14px;color:var(--hi);overflow-wrap:anywhere;text-align:right;}
+@media(max-width:860px){
+  .ut{padding:8px 14px 4px;}
+  .ut-grid{grid-template-columns:1fr;gap:18px;}
+  .ut-panel{padding:18px;}
+  .ut-two{grid-template-columns:1fr;gap:0;}
+}
+</style>
+<style>
+body{margin:0;background:#fafcfe;}
+.top,.foot{max-width:1120px;margin:0 auto;padding:16px 20px;font-family:'Source Sans 3',system-ui,sans-serif;color:#1b2c42;}
+.top h1{font-size:26px;margin:0;}
+.foot{font-size:15px;color:#5a6e86;}
+.foot a{color:#0369a1;}
+</style>
+</head>
+<body>
+<header class="top"><h1>Генератор UTM-меток</h1></header>
+<div class="ut" id="ut">
+  <div class="ut-grid">
+    <div class="ut-panel">
+      <div class="ut-f">
+        <label class="ut-lbl" for="utUrl">Адрес страницы<small>можно несколько, каждый с новой строки</small></label>
+        <textarea id="utUrl" rows="2" placeholder="site.kz/catalog" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div class="ut-lbl" id="utPresetLbl">Рекламная система</div>
+      <div class="ut-chips" role="group" aria-labelledby="utPresetLbl" id="utChips">
+        <button type="button" class="ut-chip" data-p="google" aria-pressed="false">Google Ads</button>
+        <button type="button" class="ut-chip" data-p="yandex" aria-pressed="false">Яндекс Директ</button>
+        <button type="button" class="ut-chip" data-p="meta" aria-pressed="false">Facebook и Instagram</button>
+        <button type="button" class="ut-chip" data-p="vk" aria-pressed="false">VK Реклама</button>
+        <button type="button" class="ut-chip" data-p="telegram" aria-pressed="false">Telegram</button>
+        <button type="button" class="ut-chip" data-p="email" aria-pressed="false">Email-рассылка</button>
+        <button type="button" class="ut-chip" data-p="custom" aria-pressed="false">Очистить</button>
+      </div>
+      <div class="ut-two">
+        <div class="ut-f"><label class="ut-lbl" for="utSource">utm_source<small>откуда трафик</small></label><input type="text" id="utSource" placeholder="google, yandex, vk" autocomplete="off"></div>
+        <div class="ut-f"><label class="ut-lbl" for="utMedium">utm_medium<small>тип трафика</small></label><input type="text" id="utMedium" placeholder="cpc, social, email" autocomplete="off"></div>
+      </div>
+      <div class="ut-f"><label class="ut-lbl" for="utCampaign">utm_campaign<small>кампания</small></label><input type="text" id="utCampaign" placeholder="spring_sale или макрос {campaignid}" autocomplete="off"></div>
+      <div class="ut-two">
+        <div class="ut-f"><label class="ut-lbl" for="utContent">utm_content<small>объявление, необязательно</small></label><input type="text" id="utContent" placeholder="banner_1 или {creative}" autocomplete="off"></div>
+        <div class="ut-f"><label class="ut-lbl" for="utTerm">utm_term<small>ключ, необязательно</small></label><input type="text" id="utTerm" placeholder="{keyword}" autocomplete="off"></div>
+      </div>
+      <label class="ut-opt"><input type="checkbox" id="utLower" checked><span>Привести значения к нижнему регистру</span></label>
+      <label class="ut-opt"><input type="checkbox" id="utUnder" checked><span>Заменять пробелы на подчёркивания</span></label>
+      <p class="ut-note">Макросы в фигурных скобках, например <code>{campaignid}</code>, остаются в ссылке как есть: их подставит рекламная система.</p>
+    </div>
+
+    <div class="ut-panel ut-res">
+      <label class="ut-lbl" for="utOut">Готовая ссылка</label>
+      <textarea id="utOut" readonly rows="5" placeholder="Введите адрес страницы и заполните метки, ссылка появится здесь."></textarea>
+      <div class="ut-acts">
+        <button type="button" class="ut-btn ut-main" id="utCopy">Копировать</button>
+        <button type="button" class="ut-btn" id="utReset">Сбросить всё</button>
+      </div>
+      <div class="ut-msg" id="utMsg" role="status" aria-live="polite"></div>
+      <ul class="ut-warn" id="utWarn"></ul>
+      <dl class="ut-parts" id="utParts"></dl>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('ut');if(!root||root.getAttribute('data-ready'))return;root.setAttribute('data-ready','1');
+  var $=function(id){return document.getElementById(id);};
+  var LS='utm_generator_v1';
+  var F={url:$('utUrl'),source:$('utSource'),medium:$('utMedium'),campaign:$('utCampaign'),content:$('utContent'),term:$('utTerm'),lower:$('utLower'),under:$('utUnder'),out:$('utOut')};
+  var KEYS=['source','medium','campaign','content','term'];
+  var PRE={
+    google:{source:'google',medium:'cpc',campaign:'{campaignid}',content:'{creative}',term:'{keyword}'},
+    yandex:{source:'yandex',medium:'cpc',campaign:'{campaign_id}',content:'{ad_id}',term:'{keyword}'},
+    meta:{source:'facebook',medium:'cpc',campaign:'{{campaign.name}}',content:'{{ad.name}}',term:''},
+    vk:{source:'vk',medium:'cpc',campaign:'',content:'',term:''},
+    telegram:{source:'telegram',medium:'social',campaign:'',content:'',term:''},
+    email:{source:'newsletter',medium:'email',campaign:'',content:'',term:''},
+    custom:{source:'',medium:'',campaign:'',content:'',term:''}
+  };
+  var MACRO=/(\{\{[^{}]+\}\}|\{[^{}]+\})/;
+  var cur='';
+
+  function msg(t,c){var m=$('utMsg');m.className='ut-msg'+(c?' '+c:'');m.textContent=t||'';}
+  function save(){try{var o={url:F.url.value,lower:F.lower.checked,under:F.under.checked,p:cur};KEYS.forEach(function(k){o[k]=F[k].value;});localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+  function clean(v){
+    v=String(v||'').trim();if(!v)return '';
+    return v.split(MACRO).map(function(part,i){
+      if(i%2===1)return part;
+      if(F.lower.checked)part=part.toLowerCase();
+      if(F.under.checked)part=part.replace(/\s+/g,'_');
+      return encodeURIComponent(part).replace(/%2C/gi,',');
+    }).join('');
+  }
+  function build(raw,vals,warns){
+    var s=raw.trim();if(!s)return null;
+    if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s))s='https://'+s;
+    var u;try{u=new URL(s);}catch(e){return {err:'Адрес «'+raw.trim()+'» не похож на ссылку.'};}
+    if(!/^https?:$/.test(u.protocol))return {err:'Нужна ссылка http или https: «'+raw.trim()+'».'};
+    if(u.hostname.indexOf('.')<0&&u.hostname!=='localhost')return {err:'В адресе «'+raw.trim()+'» не хватает домена.'};
+    var base=u.origin+u.pathname,qs=u.search.replace(/^\?/,''),keep=[],replaced=false;
+    if(qs)qs.split('&').forEach(function(p){if(!p)return;var k=p.split('=')[0].toLowerCase();if(/^utm_(source|medium|campaign|content|term)$/.test(k)){replaced=true;return;}keep.push(p);});
+    if(replaced)warns.push({c:'warn',t:'В адресе уже были UTM-метки, они заменены на новые.'});
+    KEYS.forEach(function(k){if(vals[k])keep.push('utm_'+k+'='+vals[k]);});
+    return {url:base+(keep.length?'?'+keep.join('&'):'')+u.hash};
+  }
+  function update(){
+    var vals={},warns=[],i;
+    KEYS.forEach(function(k){vals[k]=clean(F[k].value);});
+    var lines=F.url.value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    var results=[],errs=[];
+    lines.forEach(function(l){var r=build(l,vals,warns);if(!r)return;if(r.err)errs.push(r.err);else results.push(r.url);});
+    F.out.value=results.join('\n');
+    var parts=$('utParts');parts.textContent='';
+    KEYS.forEach(function(k){if(F[k].value.trim()){var d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent='utm_'+k;b.textContent=decodeURIComponent(vals[k].replace(/%(?![0-9a-f]{2})/gi,'%25'));d.appendChild(a);d.appendChild(b);parts.appendChild(d);}});
+    // подсказки
+    var seen={};warns=warns.filter(function(w){if(seen[w.t])return false;seen[w.t]=1;return true;});
+    errs.forEach(function(e){warns.push({c:'bad',t:e});});
+    if(lines.length){
+      var miss=['source','medium','campaign'].filter(function(k){return !F[k].value.trim();});
+      if(miss.length)warns.push({c:'warn',t:'Не заполнено: '+miss.map(function(k){return 'utm_'+k;}).join(', ')+'. Для отчётов аналитики нужны источник, тип трафика и кампания.'});
+    }
+    KEYS.forEach(function(k){var v=F[k].value;
+      if(/[А-Яа-яЁё]/.test(v))warns.push({c:'warn',t:'В utm_'+k+' кириллица: в ссылке она кодируется, а в отчётах выглядит неудобно. Лучше латиница.'});
+      if(!F.lower.checked&&/[A-ZА-ЯЁ]/.test(v.replace(MACRO,'')))warns.push({c:'warn',t:'В utm_'+k+' есть заглавные буквы: «Yandex» и «yandex» аналитика считает разными источниками.'});
+      if(!F.under.checked&&/\s/.test(v.trim().replace(MACRO,'')))warns.push({c:'warn',t:'В utm_'+k+' есть пробелы: лучше заменить их на дефис или подчёркивание.'});
+    });
+    if(results.length&&!warns.length)warns.push({c:'ok',t:'Ссылка готова. Проверьте её переходом в браузере и убедитесь, что метки видны в отчёте аналитики.'});
+    var w=$('utWarn');w.textContent='';warns.forEach(function(x){var li=document.createElement('li');li.className=x.c==='warn'?'':x.c;li.textContent=x.t;w.appendChild(li);});
+    save();
+  }
+  function setPreset(p){
+    cur=p;var v=PRE[p];KEYS.forEach(function(k){F[k].value=v[k];});
+    Array.prototype.forEach.call(document.querySelectorAll('#utChips .ut-chip'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-p')===p&&p!=='custom'?'true':'false');});
+    update();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#utChips .ut-chip'),function(b){b.addEventListener('click',function(){setPreset(b.getAttribute('data-p'));});});
+  Object.keys(F).forEach(function(k){if(k==='out')return;F[k].addEventListener(F[k].type==='checkbox'?'change':'input',function(){
+    if(KEYS.indexOf(k)>=0){cur='';Array.prototype.forEach.call(document.querySelectorAll('#utChips .ut-chip'),function(b){b.setAttribute('aria-pressed','false');});}
+    msg('');update();});});
+  $('utCopy').addEventListener('click',function(){
+    var t=F.out.value;if(!t){msg('Сначала введите адрес страницы.','err');F.url.focus();return;}
+    function ok(){msg(t.indexOf('\n')>=0?'Ссылки скопированы.':'Ссылка скопирована.');}
+    function fb(){F.out.focus();F.out.select();try{document.execCommand('copy')?ok():msg('Не удалось скопировать, выделите ссылку вручную.','err');}catch(e){msg('Не удалось скопировать, выделите ссылку вручную.','err');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  });
+  $('utReset').addEventListener('click',function(){F.url.value='';setPreset('custom');F.lower.checked=true;F.under.checked=true;msg('');update();F.url.focus();});
+  (function init(){
+    var s=null;try{s=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
+    if(s){F.url.value=s.url||'';F.lower.checked=s.lower!==false;F.under.checked=s.under!==false;KEYS.forEach(function(k){F[k].value=s[k]||'';});cur=s.p||'';}
+    Array.prototype.forEach.call(document.querySelectorAll('#utChips .ut-chip'),function(b){b.setAttribute('aria-pressed',cur&&b.getAttribute('data-p')===cur&&cur!=='custom'?'true':'false');});
+    update();
+  })();
+})();
+</script>
+<footer class="foot">Сделано в <a href="https://b2bpro.kz/">B2BPRO.KZ</a>. Онлайн версия: <a href="https://b2bpro.kz/generator-utm/">генератор UTM-меток</a>.</footer>
+</body>
+</html>
